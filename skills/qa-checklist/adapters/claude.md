@@ -2,6 +2,10 @@
 
 ## Ask the user for the comparison base
 
+This question is mandatory whenever no argument was passed (see SKILL.md Step 1).
+Do not start the analysis with a self-chosen base — call `AskUserQuestion` first
+and wait for the answer.
+
 Use the `AskUserQuestion` tool with a single question and these options, in this
 order:
 

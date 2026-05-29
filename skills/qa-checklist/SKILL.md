@@ -43,8 +43,14 @@ HEAD~3`, `/qa-checklist main..feature`), skip the question: set `mode=custom` an
 `ref=<argument>` (if the argument is exactly the detected `base_branch`, you may
 use `mode=base`).
 
-Otherwise ask the user (adapter), offering four options with the detected
-`base_branch` as the default first option:
+Otherwise you MUST ask the user before doing anything else. This is a blocking
+gate: do NOT run `collect-diff.sh`, read files, or spawn any subagent until the
+user has answered. Picking `base_branch` (or any other base) on your own is a
+defect — the detected `base_branch` is only the *default option* in the question,
+never a reason to skip the question.
+
+Ask the user (adapter), offering four options with the detected `base_branch` as
+the default first option:
 1. base branch (`base_branch`) — default
 2. last commit
 3. uncommitted changes
@@ -52,7 +58,7 @@ Otherwise ask the user (adapter), offering four options with the detected
 
 The adapter tells you how to map the answer to `(mode, ref)`. If
 `base_branch` is empty and the user picks option 1, fall back to asking for a
-custom ref.
+custom ref. Only after the user answers do you proceed to Step 2.
 
 ## Step 2: Shallow analysis (one subagent)
 
