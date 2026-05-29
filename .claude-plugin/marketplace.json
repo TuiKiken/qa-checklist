@@ -1,0 +1,20 @@
+{
+  "name": "qa-checklist-dev",
+  "description": "Development marketplace for the qa-checklist skill",
+  "owner": {
+    "name": "Valiantsin",
+    "email": "tuikiken@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "qa-checklist",
+      "description": "Analyzes git changes and produces a manual-testing checklist for the QA team",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "Valiantsin",
+        "email": "tuikiken@gmail.com"
+      }
+    }
+  ]
+}

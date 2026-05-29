@@ -1,0 +1,19 @@
+{
+  "name": "qa-checklist",
+  "displayName": "QA Checklist",
+  "version": "0.1.0",
+  "description": "Analyzes git changes and produces a manual-testing checklist for the QA team",
+  "author": {
+    "name": "Valiantsin",
+    "email": "tuikiken@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "checklist",
+    "git",
+    "diff"
+  ],
+  "skills": "../skills/"
+}
