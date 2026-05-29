@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Запускает все tests/test-*.sh, возвращает ненулевой код при любом падении.
+# Runs all tests/test-*.sh, returns a non-zero code if any of them fail.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 rc=0

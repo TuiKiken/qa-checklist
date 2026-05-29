@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# collect-diff.sh — детерминированный сбор диффа для скилла qa-checklist.
+# collect-diff.sh — deterministic diff collection for the qa-checklist skill.
 # Usage: collect-diff.sh <mode> [ref] [-- <path>...]
 #   mode: base | last-commit | uncommitted | custom
-# Вывод: секции === FILES ===, === STAT ===, === DIFF ===.
-# Для режимов base и uncommitted (сравнение с рабочим деревом) в вывод также
-# попадают неотслеживаемые (untracked) файлы — для QA новый файл это изменение.
+# Output: sections === FILES ===, === STAT ===, === DIFF ===.
+# For the base and uncommitted modes (comparison against the working tree) the
+# output also includes untracked files — for QA a new file is a change.
 set -uo pipefail
 
 mode="${1:-}"
@@ -14,21 +14,21 @@ if [ -z "$mode" ]; then
 fi
 shift
 
-# ref — необязательный позиционный аргумент до "--"
+# ref — optional positional argument before "--"
 ref=""
 if [ "$#" -gt 0 ] && [ "$1" != "--" ]; then
   ref="$1"
   shift
 fi
 
-# пути после "--"
+# paths after "--"
 paths=()
 if [ "${1:-}" = "--" ]; then
   shift
   paths=("$@")
 fi
 
-# собираем аргументы git diff в зависимости от режима
+# assemble git diff arguments depending on the mode
 diff_args=()
 include_untracked="false"
 case "$mode" in
@@ -44,7 +44,7 @@ case "$mode" in
     if git rev-parse --verify -q "HEAD~1" >/dev/null 2>&1; then
       diff_args=("HEAD~1" "HEAD")
     else
-      # единственный коммит: дифф против пустого дерева (показать весь первый коммит)
+      # single commit: diff against the empty tree (show the entire first commit)
       empty_tree="$(git hash-object -t tree /dev/null)"
       diff_args=("$empty_tree" "HEAD")
     fi
@@ -66,13 +66,13 @@ case "$mode" in
     ;;
 esac
 
-# суффикс ограничения по путям
+# pathspec suffix
 pathspec=()
 if [ "${#paths[@]}" -gt 0 ]; then
   pathspec=("--" "${paths[@]}")
 fi
 
-# список неотслеживаемых файлов (с учётом ограничения по путям)
+# list of untracked files (respecting the pathspec restriction)
 untracked=()
 if [ "$include_untracked" = "true" ]; then
   while IFS= read -r -d '' f; do
@@ -93,7 +93,7 @@ echo "=== DIFF ==="
 git diff "${diff_args[@]+"${diff_args[@]}"}" "${pathspec[@]+"${pathspec[@]}"}"
 if [ "${#untracked[@]}" -gt 0 ]; then
   for f in "${untracked[@]}"; do
-    # --no-index выдаёт exit 1 при наличии различий — это норма
+    # --no-index returns exit 1 when there are differences — this is expected
     git diff --no-index -- /dev/null "$f" 2>/dev/null || true
   done
 fi

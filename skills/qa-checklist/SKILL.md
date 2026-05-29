@@ -1,6 +1,6 @@
 ---
 name: qa-checklist
-description: Analyze git changes and produce a manual-testing checklist for the QA team. Activates on "qa checklist", "QA чеклист", "что тестировать", "подготовь чеклист для QA", "qa-checklist", "проверь что нужно протестировать". Asks which base to compare against (base branch / last commit / uncommitted / custom), analyzes the diff with subagents, and returns a checklist grouped by application surface.
+description: Analyze git changes and produce a manual-testing checklist for the QA team. Activates on "qa checklist", "qa-checklist", "what to test", "prepare a QA checklist", "check what needs testing". Asks which base to compare against (base branch / last commit / uncommitted / custom), analyzes the diff with subagents, and returns a checklist grouped by application surface.
 argument-hint: 'optional: branch, ref, or range (e.g. develop, HEAD~3, main..feature)'
 allowed-tools: [Bash, Read, Grep, Glob, Task, AskUserQuestion, Write]
 ---
@@ -80,7 +80,7 @@ Respect the harness concurrency cap (see adapter). If there are more groups than
 the cap, run in batches and note in the final output that work was batched.
 
 If a deep agent fails for a group, keep that group in the output marked
-"требует ручного анализа" — never drop it silently.
+"needs manual analysis" — never drop it silently.
 
 Groups with `user_facing: no` are not analyzed deeply; collect their one-line
 descriptions for the low-risk appendix.
@@ -91,10 +91,10 @@ Render the final document following `references/checklist-format.md`
 ("How the orchestrator renders the final document"), translated into the user's
 language:
 - Title with the comparison base.
-- "Суть изменений" from the shallow summary.
+- "Summary of changes" from the shallow summary.
 - One `###` block per user-facing surface, items in returned order, surfaces
   kept together.
-- "Низкий риск / внутреннее" appendix from `user_facing: no` groups and any
+- "Low risk / internal" appendix from `user_facing: no` groups and any
   items returned with `how_to_verify: N/A (internal)`.
 
 Plain text, no decorative emojis.

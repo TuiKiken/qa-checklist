@@ -6,11 +6,11 @@ Cursor has no `AskUserQuestion` tool. Print a numbered list and wait for the
 user's choice:
 
 ```
-Относительно чего сделать анализ?
-1. Ветка <base_branch> (по умолчанию)
-2. Последний коммит
-3. Незакоммиченные изменения
-4. Свой вариант (укажите ref или диапазон)
+What should the analysis be run against?
+1. Branch <base_branch> (default)
+2. Last commit
+3. Uncommitted changes
+4. Custom (specify a ref or range)
 ```
 
 Map the answer to `(mode, ref)`:

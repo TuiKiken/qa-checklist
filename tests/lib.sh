@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Тест-хелперы: ассерты + билдер временного git-репозитория.
+# Test helpers: assertions + builder for a temporary git repository.
 set -uo pipefail
 
 TESTS_PASS=0
@@ -29,13 +29,13 @@ assert_contains() {
   fi
 }
 
-# Достаёт значение поля "key: value" из вывода скрипта.
+# Extracts the value of a "key: value" field from the script output.
 field() {
   # field <output> <key>
   printf '%s\n' "$1" | sed -n "s/^$2: //p"
 }
 
-# Создаёт пустой git-репо во временной папке, печатает её путь.
+# Creates an empty git repo in a temp directory, prints its path.
 make_repo() {
   local dir
   dir="$(mktemp -d)"
@@ -46,7 +46,7 @@ make_repo() {
   printf '%s' "$dir"
 }
 
-# Делает коммит в репо.
+# Makes a commit in the repo.
 commit_file() {
   # commit_file <dir> <path> <content> <message>
   printf '%s' "$3" > "$1/$2"

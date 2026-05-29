@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# detect-base.sh — печатает состояние репозитория для выбора базы сравнения.
-# Поля вывода (key: value, по строке):
+# detect-base.sh — prints the repository state for choosing the comparison base.
+# Output fields (key: value, one per line):
 #   is_git, has_commits, current_branch, base_branch, has_uncommitted
-# base_branch: первая существующая из develop, main, master (локальная или origin/<name>); иначе пусто.
+# base_branch: first existing of develop, main, master (local or origin/<name>); otherwise empty.
 set -uo pipefail
 
 is_git="false"

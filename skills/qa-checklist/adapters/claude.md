@@ -5,11 +5,11 @@
 Use the `AskUserQuestion` tool with a single question and these options, in this
 order:
 
-1. base branch — label it with the detected `base_branch` (e.g. "Ветка develop").
+1. base branch — label it with the detected `base_branch` (e.g. "Branch develop").
    This is the default/first option.
-2. "Последний коммит"
-3. "Незакоммиченные изменения"
-4. "Свой вариант" — user types a ref or range.
+2. "Last commit"
+3. "Uncommitted changes"
+4. "Custom" — user types a ref or range.
 
 Map the answer to `(mode, ref)`:
 - base branch  → `mode=base`, `ref=<base_branch>`

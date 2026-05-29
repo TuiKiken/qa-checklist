@@ -41,21 +41,30 @@ only the thin adapters differ.
 
 ## Installation
 
+First clone the repository:
+
+```bash
+git clone https://github.com/TuiKiken/qa-checklist.git
+cd qa-checklist
+```
+
 ### Claude Code
 
 Add the repository as a plugin marketplace and install the plugin:
 
 ```
-/plugin marketplace add <path-or-URL-of-this-repository>
+/plugin marketplace add TuiKiken/qa-checklist
 /plugin install qa-checklist@qa-checklist-dev
 ```
 
-Manifest: `.claude-plugin/marketplace.json` (plugin `qa-checklist`, `source: ./`).
+`/plugin marketplace add` accepts the `owner/repo` GitHub shorthand, a full
+Git URL, or a local path to a clone. Manifest:
+`.claude-plugin/marketplace.json` (plugin `qa-checklist`, `source: ./`).
 Claude discovers the skill in `skills/qa-checklist/` automatically.
 
 ### Codex
 
-Copy or symlink the skill into Codex's skills directory:
+Symlink the skill from your clone into Codex's skills directory:
 
 ```bash
 ln -s "$PWD/skills/qa-checklist" ~/.codex/skills/qa-checklist
@@ -69,7 +78,7 @@ reference files.
 
 ### Cursor
 
-Copy or symlink the skill into Cursor's skills directory:
+Symlink the skill from your clone into Cursor's skills directory:
 
 ```bash
 ln -s "$PWD/skills/qa-checklist" ~/.cursor/skills/qa-checklist

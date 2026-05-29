@@ -45,25 +45,25 @@ Translate everything to the user's language. Use this skeleton (plain text, no
 emojis):
 
 ```
-# QA-чеклист: <база сравнения>
+# QA checklist: <comparison base>
 
-## Суть изменений
+## Summary of changes
 <summary from the shallow agent, translated>
 
-## Чеклист
+## Checklist
 
 ### <Surface name 1>
 - [ ] **<title>**
-  - **Было / стало:** <before_after>
-  - **Ожидаемое поведение:** <expected>
-  - **Как проверить:** <how_to_verify>
+  - **Before / after:** <before_after>
+  - **Expected behavior:** <expected>
+  - **How to verify:** <how_to_verify>
 - [ ] **<title 2>**
   - ...
 
 ### <Surface name 2>
 - [ ] ...
 
-## Низкий риск / внутреннее (можно не тестировать вручную)
+## Low risk / internal (manual testing not required)
 - <one line per internal change>
 ```
 
