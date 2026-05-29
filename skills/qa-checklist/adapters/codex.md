@@ -21,7 +21,12 @@ Map the answer to `(mode, ref)`:
 
 ## Spawn a subagent
 
-Codex spawns subagents when explicitly asked ("spawn one agent per group").
+Codex spawns subagents when explicitly asked ("spawn one agent per group"). No
+custom agent definition file is required: Codex ships with built-in agents
+(`default`, `worker`, `explorer`) that can be spawned ad-hoc with an inline
+prompt. Use a read/exploration-capable built-in (`explorer`, or `default`) since
+both analysis agents read code. Pass the instructions inline.
+
 Concurrency is capped by `agents.max_threads` (default 6) — if there are more
 user-facing groups than the cap, spawn deep agents in batches and tell the user
 the work was batched.
@@ -30,7 +35,3 @@ Each subagent must follow the relevant reference file
 (`references/shallow-analysis.md` or `references/deep-analysis.md`) and receive
 its inputs (`scripts_dir`, `mode`, `ref`, plus `surface` and `files` for deep
 agents).
-
-If this harness requires a registered agent definition to spawn (see Task 9 of
-the implementation plan), the definitions live in `agents/codex/` and simply load
-the corresponding reference file.
