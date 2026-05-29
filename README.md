@@ -13,9 +13,21 @@ single shared core.
 /qa-checklist main..feature
 ```
 
-## Installation
+If the base is not passed as an argument, the skill offers a choice: base branch
+(auto-detected `develop → main → master`), last commit, uncommitted changes, or a
+custom ref/range.
 
-Per-harness details below (filled in Task 10).
+## How it works
+
+1. `scripts/detect-base.sh` determines the repository state and the base branch.
+2. The user chooses the comparison base (via the harness adapter).
+3. `scripts/collect-diff.sh` collects the diff for the chosen mode.
+4. The **shallow subagent** reads the whole diff, groups changes by "application
+   surface", and writes the summary; the orchestrator keeps only the compact map.
+5. The **deep subagents** (one per user-facing group) fetch their own diff slice
+   and return checklist items.
+6. The orchestrator assembles the final markdown in the user's language, prints
+   it to the chat, and on request saves it to `docs/qa/<date>-checklist.md`.
 
 ## Structure
 
@@ -23,3 +35,53 @@ Per-harness details below (filled in Task 10).
 - `skills/qa-checklist/references/` — subagent instructions (English)
 - `skills/qa-checklist/adapters/` — harness specifics (asking the user, spawning subagents)
 - `skills/qa-checklist/scripts/` — git logic (bash)
+
+The heavy logic (scripts, references, SKILL.md) is shared across all harnesses;
+only the thin adapters differ.
+
+## Installation
+
+### Claude Code
+
+Add the repository as a plugin marketplace and install the plugin:
+
+```
+/plugin marketplace add <path-or-URL-of-this-repository>
+/plugin install qa-checklist@qa-checklist-dev
+```
+
+Manifest: `.claude-plugin/marketplace.json` (plugin `qa-checklist`, `source: ./`).
+Claude discovers the skill in `skills/qa-checklist/` automatically.
+
+### Codex
+
+Copy or symlink the skill into Codex's skills directory:
+
+```bash
+ln -s "$PWD/skills/qa-checklist" ~/.codex/skills/qa-checklist
+# or repo-local:
+ln -s "$PWD/skills/qa-checklist" .agents/skills/qa-checklist
+```
+
+Subagent registration is not needed — the skill spawns Codex's built-in agents
+(`explorer`/`default`) ad-hoc with an inline instruction pointing at the
+reference files.
+
+### Cursor
+
+Copy or symlink the skill into Cursor's skills directory:
+
+```bash
+ln -s "$PWD/skills/qa-checklist" ~/.cursor/skills/qa-checklist
+# or repo-local:
+ln -s "$PWD/skills/qa-checklist" .agents/skills/qa-checklist
+```
+
+## Tests
+
+```bash
+bash tests/run.sh
+```
+
+Unit tests for the deterministic shell layer (`detect-base.sh`, `collect-diff.sh`)
+run against temporary git fixture repositories and are bash 3.2 compatible.

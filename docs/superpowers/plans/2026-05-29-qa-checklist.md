@@ -563,12 +563,13 @@ if [ "${#paths[@]}" -gt 0 ]; then
   pathspec=("--" "${paths[@]}")
 fi
 
+# empty-array expansion guarded for bash 3.2 (macOS default) under set -u
 echo "=== FILES ==="
-git diff --name-status "${diff_args[@]}" "${pathspec[@]}"
+git diff --name-status "${diff_args[@]+"${diff_args[@]}"}" "${pathspec[@]+"${pathspec[@]}"}"
 echo "=== STAT ==="
-git diff --stat "${diff_args[@]}" "${pathspec[@]}"
+git diff --stat "${diff_args[@]+"${diff_args[@]}"}" "${pathspec[@]+"${pathspec[@]}"}"
 echo "=== DIFF ==="
-git diff "${diff_args[@]}" "${pathspec[@]}"
+git diff "${diff_args[@]+"${diff_args[@]}"}" "${pathspec[@]+"${pathspec[@]}"}"
 ```
 
 - [ ] **Step 4: Сделать исполняемым и запустить тесты**

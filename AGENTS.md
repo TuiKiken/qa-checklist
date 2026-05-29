@@ -1,0 +1,33 @@
+# AGENTS.md
+
+This repository ships a cross-harness skill **`qa-checklist`**: it analyzes git
+changes and prepares a manual testing checklist for the QA team. It works on
+Claude Code, Codex, and Cursor from a single shared core.
+
+## Architecture (Approach B)
+
+Shared core + thin per-harness adapters. All the heavy logic is shared; only the
+adapters differ (how to ask the user and how to spawn a subagent).
+
+- `skills/qa-checklist/SKILL.md` — workflow core (harness-neutral).
+- `skills/qa-checklist/references/` — subagent instructions, **English only**:
+  `shallow-analysis.md`, `deep-analysis.md`, `checklist-format.md`. The
+  orchestrator translates the final checklist into the user's language.
+- `skills/qa-checklist/adapters/{claude,codex,cursor}.md` — harness specifics.
+- `skills/qa-checklist/scripts/` — git logic in bash (`detect-base.sh`,
+  `collect-diff.sh`), bash 3.2 compatible.
+
+Execution is map-reduce: the shallow subagent groups changes by "application
+surface" and writes the summary → the orchestrator coordinates (never holds the
+raw diff) → the deep subagents fill the checklist per group.
+
+## Documents
+
+- Design: `docs/superpowers/specs/2026-05-29-qa-checklist-design.md`
+- Implementation plan: `docs/superpowers/plans/2026-05-29-qa-checklist.md`
+
+## Tests
+
+```bash
+bash tests/run.sh
+```
