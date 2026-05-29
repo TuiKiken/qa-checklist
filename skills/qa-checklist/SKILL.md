@@ -93,15 +93,20 @@ descriptions for the low-risk appendix.
 
 ## Step 4: Assemble and render
 
-Render the final document following `references/checklist-format.md`
-("How the orchestrator renders the final document"), translated into the user's
-language:
-- Title with the comparison base.
-- "Summary of changes" from the shallow summary.
-- One `###` block per user-facing surface, items in returned order, surfaces
-  kept together.
-- "Low risk / internal" appendix from `user_facing: no` groups and any
+Render the final document by reproducing the skeleton in
+`references/checklist-format.md` ("How the orchestrator renders the final
+document") EXACTLY — same sections, same heading levels, same item structure —
+with the content translated into the user's language. Do not redesign the layout:
+- `#` title with the comparison base.
+- `## Summary of changes` from the shallow summary, as a plain paragraph (not a
+  blockquote).
+- `## Checklist`, then one `###` block per user-facing surface (surfaces are
+  `###`, never `##`), items in returned order, surfaces kept together.
+- Each item is a `- [ ]` checkbox with exactly three sub-bullets: Before / after,
+  Expected behavior, How to verify. Do not drop, rename, or merge them.
+- `## Low risk / internal` appendix from `user_facing: no` groups and any
   items returned with `how_to_verify: N/A (internal)`.
+- Output only those three `##` sections — no extra "Notes for QA" trailer.
 
 Plain text only — no emojis or decorative symbols anywhere (headings, surface
 names, titles, fields, notes). This is a serious report; convey severity in

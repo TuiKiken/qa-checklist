@@ -46,8 +46,10 @@ low-risk appendix.
 
 ## How the orchestrator renders the final document
 
-Translate everything to the user's language. Use this skeleton (plain text, no
-emojis):
+Translate the content to the user's language, but reproduce this skeleton
+EXACTLY — same sections, same heading levels, same nesting. Translate the text
+inside headings and labels; never change their markdown level or replace them
+with other markup.
 
 ```
 # QA checklist: <comparison base>
@@ -72,12 +74,42 @@ emojis):
 - <one line per internal change>
 ```
 
+### Heading levels are fixed — do not change them
+
+- `#` (H1) — the document title, once.
+- `##` (H2) — ONLY the three top-level sections: "Summary of changes",
+  "Checklist", "Low risk / internal". No other `##` headings.
+- `###` (H3) — one per surface, nested under "Checklist". Surfaces are NEVER
+  `##`. If there are many surfaces, they still stay at `###`.
+
+### Item structure is fixed
+
+Every item is a `- [ ]` checkbox with the title in bold, followed by EXACTLY
+three sub-bullets in this order, each label bold:
+
+```
+- [ ] **<title>**
+  - **Before / after:** <before_after>
+  - **Expected behavior:** <expected>
+  - **How to verify:** <how_to_verify>
+```
+
+- Do not drop any of the three sub-bullets, rename them, merge two into one, or
+  fold `before_after` into the title.
+- The title is a short name only. Put paths/locations inside "How to verify",
+  not in the title.
+
 Rules:
+- Render the Summary as a normal paragraph under the `## Summary of changes`
+  heading — NOT as a blockquote (`>`), callout, or code block.
 - Keep all items of one surface together under one `###` block, in the order the
   deep agent returned them.
 - Surface names are domain names, never code identifiers.
 - Use `- [ ]` checkboxes so QA can track progress.
 - Items with `how_to_verify: N/A (internal)` go to the low-risk appendix, one
   line each, not as full items.
+- Output ONLY these three sections. Do not add extra top-level sections such as
+  a free-form "Notes for QA" trailer — anything important goes inside an item's
+  sub-bullets or the summary.
 - Minimal styling — plain text. Absolutely no emojis or decorative symbols in
   any heading, surface name, title, field, or note. Convey severity in words.
