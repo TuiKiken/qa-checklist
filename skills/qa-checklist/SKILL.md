@@ -1,0 +1,106 @@
+---
+name: qa-checklist
+description: Analyze git changes and produce a manual-testing checklist for the QA team. Activates on "qa checklist", "QA чеклист", "что тестировать", "подготовь чеклист для QA", "qa-checklist", "проверь что нужно протестировать". Asks which base to compare against (base branch / last commit / uncommitted / custom), analyzes the diff with subagents, and returns a checklist grouped by application surface.
+argument-hint: 'optional: branch, ref, or range (e.g. develop, HEAD~3, main..feature)'
+allowed-tools: [Bash, Read, Grep, Glob, Task, AskUserQuestion, Write]
+---
+
+# qa-checklist — QA testing checklist from git changes
+
+Analyze git changes and produce a checklist of what the QA team should test
+manually, grouped by where changes appear in the application.
+
+`SKILL_DIR` below = the directory this SKILL.md was loaded from. Run scripts as
+`bash "$SKILL_DIR/scripts/<name>.sh"` and read sibling files from
+`$SKILL_DIR/adapters/` and `$SKILL_DIR/references/`.
+
+## Step 0: Load your harness adapter
+
+You are running under one of: Claude Code, Codex, or Cursor. Read the matching
+adapter and follow it wherever this skill says "(adapter)":
+
+- Claude Code → `$SKILL_DIR/adapters/claude.md`
+- Codex → `$SKILL_DIR/adapters/codex.md`
+- Cursor → `$SKILL_DIR/adapters/cursor.md`
+
+The adapter defines exactly two things: how to ask the user a choice, and how to
+spawn subagents on this harness.
+
+## Step 1: Determine the comparison base
+
+Run the detector:
+
+```
+bash "$SKILL_DIR/scripts/detect-base.sh"
+```
+
+Handle its fields:
+- `is_git: false` → tell the user this is not a git repository and stop.
+- `has_commits: false` → tell the user there are no commits yet and stop.
+
+If the user passed an argument (e.g. `/qa-checklist develop`, `/qa-checklist
+HEAD~3`, `/qa-checklist main..feature`), skip the question: set `mode=custom` and
+`ref=<argument>` (if the argument is exactly the detected `base_branch`, you may
+use `mode=base`).
+
+Otherwise ask the user (adapter), offering four options with the detected
+`base_branch` as the default first option:
+1. base branch (`base_branch`) — default
+2. last commit
+3. uncommitted changes
+4. custom ref/range
+
+The adapter tells you how to map the answer to `(mode, ref)`. If
+`base_branch` is empty and the user picks option 1, fall back to asking for a
+custom ref.
+
+## Step 2: Shallow analysis (one subagent)
+
+Spawn the shallow-analysis subagent (adapter). Tell it to follow
+`references/shallow-analysis.md` and pass:
+- `scripts_dir` = `$SKILL_DIR/scripts`
+- `mode`, `ref` from Step 1.
+
+It returns a `## SUMMARY` block and a `## GROUPS` block. Keep both. You now hold
+only this compact map — never fetch or hold the raw diff yourself.
+
+If `## GROUPS` is empty (no changes), tell the user there is nothing to test and
+stop.
+
+## Step 3: Deep analysis (fan-out)
+
+For each group with `user_facing: yes`, spawn a deep-analysis subagent (adapter)
+in parallel. Tell each to follow `references/deep-analysis.md` and pass:
+- `scripts_dir` = `$SKILL_DIR/scripts`
+- `mode`, `ref` from Step 1
+- `surface` = the group's surface name
+- `files` = the group's file list
+
+Respect the harness concurrency cap (see adapter). If there are more groups than
+the cap, run in batches and note in the final output that work was batched.
+
+If a deep agent fails for a group, keep that group in the output marked
+"требует ручного анализа" — never drop it silently.
+
+Groups with `user_facing: no` are not analyzed deeply; collect their one-line
+descriptions for the low-risk appendix.
+
+## Step 4: Assemble and render
+
+Render the final document following `references/checklist-format.md`
+("How the orchestrator renders the final document"), translated into the user's
+language:
+- Title with the comparison base.
+- "Суть изменений" from the shallow summary.
+- One `###` block per user-facing surface, items in returned order, surfaces
+  kept together.
+- "Низкий риск / внутреннее" appendix from `user_facing: no` groups and any
+  items returned with `how_to_verify: N/A (internal)`.
+
+Plain text, no decorative emojis.
+
+## Step 5: Output
+
+Print the checklist in the chat. Then offer to save it to a file; only if the
+user agrees, write it to `docs/qa/<YYYY-MM-DD>-checklist.md` (create the
+directory if needed) and report the path.
