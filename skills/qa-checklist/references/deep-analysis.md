@@ -32,6 +32,9 @@ translates the final document into the user's language.
    `how_to_verify: N/A (internal)` so the orchestrator routes it to the low-risk
    appendix.
 
+   No emojis or decorative symbols in any field (title, before_after, expected,
+   how_to_verify). Flag risk in plain words, not with icons. Plain text only.
+
 ## Output
 
 Return only the markdown item list defined in `references/checklist-format.md`

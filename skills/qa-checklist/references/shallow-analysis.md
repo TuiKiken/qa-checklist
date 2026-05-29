@@ -61,6 +61,8 @@ description: <one line>
 Rules:
 - Surface names are domain names ("Order creation modal"), never code identifiers
   ("OrderCreateModal.tsx").
+- No emojis or decorative symbols anywhere — not in surface names, the summary,
+  or descriptions. Plain text only.
 - Every changed file must appear in at least one group.
 - Do NOT include diff hunks in your output — only paths. Keeping the raw diff out
   of the orchestrator's context is the whole point of this step.

@@ -8,6 +8,11 @@ This file is written in English. The final document is rendered by the
 orchestrator in the USER'S language — translate field labels and content at
 render time. Do not localize this contract file.
 
+**No emojis or decorative symbols anywhere.** This is a serious engineering
+report. Do not put emojis (✨ 💥 🐛 ⚠️ ✅ etc.) in headings, surface names, item
+titles, field values, or notes. No severity icons — if a change is risky, say so
+in plain words. Plain text only.
+
 ## What a single item is
 
 Each item describes one user-observable change and has exactly four fields:
@@ -74,4 +79,5 @@ Rules:
 - Use `- [ ]` checkboxes so QA can track progress.
 - Items with `how_to_verify: N/A (internal)` go to the low-risk appendix, one
   line each, not as full items.
-- Minimal styling — plain text, no decorative emojis.
+- Minimal styling — plain text. Absolutely no emojis or decorative symbols in
+  any heading, surface name, title, field, or note. Convey severity in words.

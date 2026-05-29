@@ -103,7 +103,9 @@ language:
 - "Low risk / internal" appendix from `user_facing: no` groups and any
   items returned with `how_to_verify: N/A (internal)`.
 
-Plain text, no decorative emojis.
+Plain text only — no emojis or decorative symbols anywhere (headings, surface
+names, titles, fields, notes). This is a serious report; convey severity in
+words. If a subagent returned any emojis, strip them when rendering.
 
 ## Step 5: Output
 
