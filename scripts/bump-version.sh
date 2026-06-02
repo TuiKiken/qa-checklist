@@ -93,6 +93,6 @@ EOF
 git add .claude-plugin/plugin.json .claude-plugin/marketplace.json \
         .codex-plugin/plugin.json .cursor-plugin/plugin.json
 git commit -q -m "chore: release v$new"
-git tag "v$new"
+git tag -a "v$new" -m "Release v$new"
 echo "committed + tagged v$new"
 echo "push with: git push --follow-tags"
