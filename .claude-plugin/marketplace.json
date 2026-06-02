@@ -9,7 +9,7 @@
     {
       "name": "qa-checklist",
       "description": "Analyzes git changes and produces a manual-testing checklist for the QA team",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./",
       "author": {
         "name": "Valiantsin",
