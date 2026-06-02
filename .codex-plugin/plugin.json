@@ -1,6 +1,6 @@
 {
   "name": "qa-checklist",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Analyzes git changes and produces a manual-testing checklist for the QA team",
   "author": {
     "name": "Valiantsin",
