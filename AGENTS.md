@@ -31,3 +31,12 @@ raw diff) → the deep subagents fill the checklist per group.
 ```bash
 bash tests/run.sh
 ```
+
+## Releasing
+
+The version is duplicated across four manifests (`.claude-plugin/plugin.json`,
+`.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`,
+`.cursor-plugin/plugin.json`). Use `scripts/bump-version.sh <patch|minor|major>`
+to bump them in sync, commit, and tag. A `.githooks/pre-push` guard blocks pushes
+to `main` that do not raise the version (enable once: `git config core.hooksPath
+.githooks`). See README "Releasing" for details.

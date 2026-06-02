@@ -94,3 +94,33 @@ bash tests/run.sh
 
 Unit tests for the deterministic shell layer (`detect-base.sh`, `collect-diff.sh`)
 run against temporary git fixture repositories and are bash 3.2 compatible.
+
+## Releasing (version bump)
+
+The plugin version lives in four manifests and must stay in sync:
+`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
+`.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`. Bumping it is what
+makes harnesses pick up an update, so every change published to `main` needs a
+new version.
+
+Enable the guard hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Then bump and push:
+
+```bash
+scripts/bump-version.sh patch     # 0.1.0 -> 0.1.1  (also: minor | major | X.Y.Z)
+git push --follow-tags
+```
+
+`bump-version.sh` rewrites all four manifests, commits `chore: release vX.Y.Z`,
+and creates a `vX.Y.Z` tag. You can also raise the version by hand (e.g. a major
+bump) — that works too.
+
+The `.githooks/pre-push` hook does **not** auto-bump. It only blocks a push to
+`main` when the version was not raised above what is already on the remote, so a
+manual bump is never double-bumped and forgetting to bump is caught. Pushes to
+other branches are not gated.
