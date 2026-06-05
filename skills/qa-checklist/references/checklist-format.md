@@ -8,10 +8,13 @@ This file is written in English. The final document is rendered by the
 orchestrator in the USER'S language — translate field labels and content at
 render time. Do not localize this contract file.
 
-**No emojis or decorative symbols anywhere.** This is a serious engineering
-report. Do not put emojis (✨ 💥 🐛 ⚠️ ✅ etc.) in headings, surface names, item
-titles, field values, or notes. No severity icons — if a change is risky, say so
-in plain words. Plain text only.
+**No emojis unless the user explicitly asked for them.** This is a serious
+engineering report. By default, do NOT put emojis, severity badges, or
+decorative symbols (🔴 🟡 🟢 ✨ 💥 🐛 ⚠️ ✅ etc.) in headings, surface names, item
+titles, field values, notes, a legend, or a sign-off block. No severity icons —
+if a change is risky, say so in plain words. Wanting severity to be "scannable
+at a glance" is not a reason to add them. The only exception is when the user
+explicitly requested emojis in their request; absent that, use plain text only.
 
 ## What a single item is
 
@@ -57,6 +60,9 @@ with other markup.
 ## Summary of changes
 <summary from the shallow agent, translated>
 
+## Inspiration            <-- ONLY when the inspiration flag is on; omit otherwise
+<a short haiku or quatrain, in the user's language>
+
 ## Checklist
 
 ### <Surface name 1>
@@ -78,9 +84,39 @@ with other markup.
 
 - `#` (H1) — the document title, once.
 - `##` (H2) — ONLY the three top-level sections: "Summary of changes",
-  "Checklist", "Low risk / internal". No other `##` headings.
+  "Checklist", "Low risk / internal", plus the optional "Inspiration" section
+  when the inspiration flag is on. No other `##` headings.
 - `###` (H3) — one per surface, nested under "Checklist". Surfaces are NEVER
   `##`. If there are many surfaces, they still stay at `###`.
+
+### Optional Inspiration section
+
+Render this section ONLY when the orchestrator set the inspiration flag on (the
+user invoked the skill with "with inspiration" or a similar trigger). When the
+flag is off, the section does not exist at all — do not add it, do not leave a
+placeholder.
+
+When on, place a `## Inspiration` heading directly after `## Summary of changes`
+and before `## Checklist`, containing a single short haiku (3 lines) or quatrain
+(4 lines), in the user's language:
+
+- It captures the essence of this change set in imagery, then reassures the team:
+  the work is in good hands, it will turn out well, may fortune (or a higher
+  power) favor the feature. Warm, uplifting, lightly poetic.
+- Keep it to one verse — no title, no commentary, no attribution.
+- The no-emoji rule still applies here unless the user separately asked for
+  emojis: convey the mood in words, not symbols.
+
+Example shape (English; render in the user's language and tie it to the actual
+changes):
+
+```
+## Inspiration
+
+New gates guard the door,
+hands steady through every test —
+all shall be made well.
+```
 
 ### Item structure is fixed
 
@@ -111,5 +147,6 @@ Rules:
 - Output ONLY these three sections. Do not add extra top-level sections such as
   a free-form "Notes for QA" trailer — anything important goes inside an item's
   sub-bullets or the summary.
-- Minimal styling — plain text. Absolutely no emojis or decorative symbols in
-  any heading, surface name, title, field, or note. Convey severity in words.
+- Minimal styling — plain text. No emojis, severity badges, or decorative
+  symbols in any heading, surface name, title, field, or note, unless the user
+  explicitly asked for emojis. Convey severity in words.

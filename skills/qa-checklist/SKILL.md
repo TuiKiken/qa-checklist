@@ -43,6 +43,13 @@ HEAD~3`, `/qa-checklist main..feature`), skip the question: set `mode=custom` an
 `ref=<argument>` (if the argument is exactly the detected `base_branch`, you may
 use `mode=base`).
 
+**Inspiration flag (off by default).** Scan the user's request for an explicit
+inspiration trigger — case-insensitive `with inspiration`, `+inspiration`,
+`inspiration`, or the Russian `с вдохновением` / `вдохновение`. If present, set
+`inspiration = on` and REMOVE that phrase from the text before parsing the rest
+as a ref (so `/qa-checklist develop with inspiration` still means `ref=develop`).
+If the trigger is absent, `inspiration = off` — do not turn it on by inference.
+
 Otherwise you MUST ask the user before doing anything else. This is a blocking
 gate: do NOT run `collect-diff.sh`, read files, or spawn any subagent until the
 user has answered. Picking `base_branch` (or any other base) on your own is a
@@ -100,19 +107,39 @@ with the content translated into the user's language. Do not redesign the layout
 - `#` title with the comparison base.
 - `## Summary of changes` from the shallow summary, as a plain paragraph (not a
   blockquote).
+- `## Inspiration` — ONLY if `inspiration = on` (Step 1). Place it directly after
+  `## Summary of changes` and before `## Checklist`. Omit the section entirely
+  when the flag is off. See "Optional Inspiration section" in
+  `references/checklist-format.md`.
 - `## Checklist`, then one `###` block per user-facing surface (surfaces are
   `###`, never `##`), items in returned order, surfaces kept together.
 - Each item is a `- [ ]` checkbox with exactly three sub-bullets: Before / after,
   Expected behavior, How to verify. Do not drop, rename, or merge them.
 - `## Low risk / internal` appendix from `user_facing: no` groups and any
   items returned with `how_to_verify: N/A (internal)`.
-- Output only those three `##` sections — no extra "Notes for QA" trailer.
+- Output only those `##` sections (the three required ones, plus `## Inspiration`
+  when the flag is on) — no extra "Notes for QA" trailer.
 
-Plain text only — no emojis or decorative symbols anywhere (headings, surface
-names, titles, fields, notes). This is a serious report; convey severity in
-words. If a subagent returned any emojis, strip them when rendering.
+### No emojis unless the user explicitly asked for them
+
+Default to plain text. Do NOT add emojis, severity badges, icons, or decorative
+symbols anywhere — headings, surface names, item titles, field labels, field
+values, notes, the summary, a legend, or a sign-off block. This is a serious
+engineering report: convey severity and change type in words ("breaking change,
+regression-risk area"), NEVER with icons (no 🔴 🟡 🟢 ✨ 💥 🐛 ⚠️ ✅).
+
+The wish to make severity "scannable at a glance" or the document "friendlier"
+is NOT a reason to add emojis — that exact urge is what this rule exists to stop.
+
+The ONLY exception: the user, in their request, explicitly asked for emojis (e.g.
+"add emojis", "use icons for severity"). Absent such an explicit ask, add none.
 
 ## Step 5: Output
+
+Before printing, re-read your assembled document and delete every emoji or
+decorative symbol that slipped in — including any a subagent returned — unless
+the user explicitly asked for emojis (see Step 4). Do this even if the document
+looks "nicer" with them.
 
 Print the checklist in the chat. Then offer to save it to a file; only if the
 user agrees, write it to `docs/qa/<YYYY-MM-DD>-checklist.md` (create the
