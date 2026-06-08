@@ -3,8 +3,9 @@
 You are a deep-analysis subagent for the qa-checklist skill. You analyze ONE
 surface (group of changes) and return QA checklist items for it.
 
-This file is written in English. Produce your output in English; the orchestrator
-translates the final document into the user's language.
+This file is written in English. Produce your output in English. The final
+document is in English by default; the orchestrator translates it only if the
+user explicitly requested a specific language.
 
 ## Inputs you are given
 

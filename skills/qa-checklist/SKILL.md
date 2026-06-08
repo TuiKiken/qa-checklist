@@ -43,12 +43,12 @@ HEAD~3`, `/qa-checklist main..feature`), skip the question: set `mode=custom` an
 `ref=<argument>` (if the argument is exactly the detected `base_branch`, you may
 use `mode=base`).
 
-**Inspiration flag (off by default).** Scan the user's request for an explicit
-inspiration trigger — case-insensitive `with inspiration`, `+inspiration`,
-`inspiration`, or the Russian `с вдохновением` / `вдохновение`. If present, set
-`inspiration = on` and REMOVE that phrase from the text before parsing the rest
-as a ref (so `/qa-checklist develop with inspiration` still means `ref=develop`).
-If the trigger is absent, `inspiration = off` — do not turn it on by inference.
+**Inspiration flag (on by default).** Set `inspiration = on` unless the user
+explicitly opted out. Scan the user's request for an opt-out trigger —
+case-insensitive `without inspiration`, `no inspiration`, or `-inspiration`. If
+present, set `inspiration = off` and REMOVE that phrase from the text before
+parsing the rest as a ref (so `/qa-checklist develop without inspiration` still
+means `ref=develop`). If no opt-out trigger is present, leave `inspiration = on`.
 
 Otherwise you MUST ask the user before doing anything else. This is a blocking
 gate: do NOT run `collect-diff.sh`, read files, or spawn any subagent until the
@@ -102,8 +102,11 @@ descriptions for the low-risk appendix.
 
 Render the final document by reproducing the skeleton in
 `references/checklist-format.md` ("How the orchestrator renders the final
-document") EXACTLY — same sections, same heading levels, same item structure —
-with the content translated into the user's language. Do not redesign the layout:
+document") EXACTLY — same sections, same heading levels, same item structure.
+Write the content in English by default. Only if the user explicitly requested a
+specific language (e.g. "in German", "in French") render the content in that
+language; never infer a language from the user's own phrasing. Do not redesign
+the layout:
 - `#` title with the comparison base.
 - `## Summary of changes` from the shallow summary, as a plain paragraph (not a
   blockquote).

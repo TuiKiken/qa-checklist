@@ -4,9 +4,10 @@ This file is the single source of truth for how QA checklist items are
 structured. Both the deep-analysis agents (which PRODUCE items) and the
 orchestrator (which RENDERS them) follow it.
 
-This file is written in English. The final document is rendered by the
-orchestrator in the USER'S language — translate field labels and content at
-render time. Do not localize this contract file.
+This file is written in English. The final document is rendered in English by
+default. Only when the user explicitly requested a specific language does the
+orchestrator translate field labels and content into that language at render
+time. Do not localize this contract file.
 
 **No emojis unless the user explicitly asked for them.** This is a serious
 engineering report. By default, do NOT put emojis, severity badges, or
@@ -49,19 +50,19 @@ low-risk appendix.
 
 ## How the orchestrator renders the final document
 
-Translate the content to the user's language, but reproduce this skeleton
-EXACTLY — same sections, same heading levels, same nesting. Translate the text
-inside headings and labels; never change their markdown level or replace them
-with other markup.
+Write the content in English by default (translate to another language only when
+the user explicitly requested one), but reproduce this skeleton EXACTLY — same
+sections, same heading levels, same nesting. Never change a heading's markdown
+level or replace it with other markup.
 
 ```
 # QA checklist: <comparison base>
 
 ## Summary of changes
-<summary from the shallow agent, translated>
+<summary from the shallow agent>
 
-## Inspiration            <-- ONLY when the inspiration flag is on; omit otherwise
-<a short haiku or quatrain, in the user's language>
+## Inspiration            <-- on by default; omit ONLY when the user opted out
+<a short haiku or quatrain, in English by default; each line ends with two spaces>
 
 ## Checklist
 
@@ -91,31 +92,34 @@ with other markup.
 
 ### Optional Inspiration section
 
-Render this section ONLY when the orchestrator set the inspiration flag on (the
-user invoked the skill with "with inspiration" or a similar trigger). When the
-flag is off, the section does not exist at all — do not add it, do not leave a
-placeholder.
+Render this section by default. Omit it ONLY when the orchestrator set the
+inspiration flag off (the user opted out with "without inspiration" or a similar
+trigger). When off, the section does not exist at all — do not add it, do not
+leave a placeholder.
 
 When on, place a `## Inspiration` heading directly after `## Summary of changes`
 and before `## Checklist`, containing a single short haiku (3 lines) or quatrain
-(4 lines), in the user's language:
+(4 lines), in English by default (or the language the user explicitly requested):
 
 - It captures the essence of this change set in imagery, then reassures the team:
   the work is in good hands, it will turn out well, may fortune (or a higher
   power) favor the feature. Warm, uplifting, lightly poetic.
 - Keep it to one verse — no title, no commentary, no attribution.
+- End every line of the verse with two trailing spaces so Markdown viewers render
+  a hard line break between lines (otherwise the lines collapse into one).
 - The no-emoji rule still applies here unless the user separately asked for
   emojis: convey the mood in words, not symbols.
 
-Example shape (English; render in the user's language and tie it to the actual
-changes):
+Example shape (render it in English by default, or the user's requested
+language, and tie it to the actual changes — the `··` marks two required
+trailing spaces, do not print the dots):
 
 ```
 ## Inspiration
 
-New gates guard the door,
-hands steady through every test —
-all shall be made well.
+New gates guard the door,··
+hands steady through every test —··
+all shall be made well.··
 ```
 
 ### Item structure is fixed

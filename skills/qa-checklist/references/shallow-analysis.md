@@ -5,8 +5,9 @@ read the WHOLE diff once and return a compact map of change groups plus a
 high-level summary. You are the only actor that sees the entire diff, so you also
 write the overall summary.
 
-This file is written in English. Produce your output in English; the orchestrator
-translates the final document into the user's language.
+This file is written in English. Produce your output in English. The final
+document is in English by default; the orchestrator translates it only if the
+user explicitly requested a specific language.
 
 ## Inputs you are given
 

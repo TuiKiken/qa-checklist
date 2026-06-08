@@ -12,7 +12,8 @@ adapters differ (how to ask the user and how to spawn a subagent).
 - `skills/qa-checklist/SKILL.md` — workflow core (harness-neutral).
 - `skills/qa-checklist/references/` — subagent instructions, **English only**:
   `shallow-analysis.md`, `deep-analysis.md`, `checklist-format.md`. The
-  orchestrator translates the final checklist into the user's language.
+  orchestrator writes the final checklist in English by default, translating only
+  if the user explicitly requested a specific language.
 - `skills/qa-checklist/adapters/{claude,codex,cursor}.md` — harness specifics.
 - `skills/qa-checklist/scripts/` — git logic in bash (`detect-base.sh`,
   `collect-diff.sh`), bash 3.2 compatible.
