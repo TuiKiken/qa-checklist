@@ -1,4 +1,4 @@
-# qa-checklist
+# QA Checklist
 
 A cross-harness skill for LLM agents: analyzes git changes and prepares a manual
 testing checklist for the QA team. Supports Claude Code, Codex, and Cursor from a
