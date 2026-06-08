@@ -107,7 +107,10 @@ Write the content in English by default. Only if the user explicitly requested a
 specific language (e.g. "in German", "in French") render the content in that
 language; never infer a language from the user's own phrasing. Do not redesign
 the layout:
-- `#` title with the comparison base.
+- `#` title naming what is tested vs. what it is compared against (use
+  `current_branch` from Step 1 plus the mode/ref) — see "Document title" in
+  `references/checklist-format.md`. E.g. base mode: `QA checklist:
+  <current_branch> compared to <base_branch>`.
 - `## Summary of changes` from the shallow summary, as a plain paragraph (not a
   blockquote).
 - `## Inspiration` — ONLY if `inspiration = on` (Step 1). Place it directly after

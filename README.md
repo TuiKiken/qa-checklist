@@ -25,7 +25,7 @@ change. The `Inspiration` block is on by default — add `without inspiration` t
 the invocation to omit it.
 
 ```markdown
-# QA checklist: develop
+# QA checklist: feature/dark-mode compared to develop
 
 ## Summary of changes
 

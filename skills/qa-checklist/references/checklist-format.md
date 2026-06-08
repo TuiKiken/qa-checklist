@@ -56,7 +56,7 @@ sections, same heading levels, same nesting. Never change a heading's markdown
 level or replace it with other markup.
 
 ```
-# QA checklist: <comparison base>
+# QA checklist: <title — see "Document title" below>
 
 ## Summary of changes
 <summary from the shallow agent>
@@ -80,6 +80,23 @@ level or replace it with other markup.
 ## Low risk / internal (manual testing not required)
 - <one line per internal change>
 ```
+
+### Document title
+
+The H1 names what is being tested and what it is compared against, using
+`current_branch` and `base_branch` from `detect-base.sh` and the chosen
+`mode`/`ref`. Pick the form that matches the mode:
+
+- `base` → `# QA checklist: <current_branch> compared to <base_branch>`
+- `custom` with a single ref (no `..`) →
+  `# QA checklist: <current_branch> compared to <ref>`
+- `custom` with a range (contains `..` or `...`) → `# QA checklist: <ref>`
+  (the range already names both sides; do not prepend the current branch)
+- `last-commit` → `# QA checklist: <current_branch> — latest commit`
+- `uncommitted` → `# QA checklist: <current_branch> — uncommitted changes`
+
+If `current_branch` is empty or `HEAD` (detached HEAD), drop the
+"`<current_branch>` compared to" prefix and title by the base/ref alone.
 
 ### Heading levels are fixed — do not change them
 
